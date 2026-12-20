@@ -10,7 +10,7 @@ sudo apt-get update
 sudo apt-get upgrade --yes
 
 echo "==> Installing ripgrep"
-sudo apt-get install --yes ripgrep
+sudo apt-get install --yes file ripgrep
 
 echo "==> Installing Starship"
 sudo apt-get install starship --yes
