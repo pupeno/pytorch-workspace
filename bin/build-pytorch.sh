@@ -14,6 +14,7 @@
 #
 # Any arguments are passed through to pip.
 
+# Fail fast, fail early, fail loud.
 set -euo pipefail
 
 workspace_repo="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"

@@ -23,52 +23,56 @@ It keeps the devcontainer configuration, experiments, useful scripts, documentat
 
 - [#176069 - `posix_fallocate` error handling reads stale `errno` instead of return value](https://github.com/pytorch/pytorch/issues/176069).
 
-## Setup
+## Initial setup
 
-Complete NVIDIA's [host driver and container-toolkit setup](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) to expose the GPU.
+Set up the NVIDIA driver and [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) on the host so the container can use the GPU.
 
-Clone the workspace and run its setup script:
+With Git and Python 3 installed on the host, clone the workspace and set up the `pytorch/` checkout.
 
 ```bash
 mkdir pytorch
 git clone https://github.com/pupeno/pytorch-workspace.git pytorch/workspace
-pytorch/workspace/setup.sh
+./pytorch/workspace/setup_third_party_workspace.py
 ```
 
-Open the outer `pytorch/` directory in an editor with devcontainer support, then reopen it in its devcontainer.
+Open the outer `pytorch/` directory in your editor and reopen it in its dev container.
 
-Build PyTorch:
+## Development
+
+In each dev container shell, enter the source checkout. Bash and Zsh activate its Python environment automatically.
+
+```bash
+cd /workspaces/pytorch/pytorch
+```
+
+Pull PyTorch and update its submodules.
+
+```bash
+git pull --recurse-submodules
+```
+
+Build PyTorch before the first test run and rebuild after changing compiled code.
 
 ```bash
 build-pytorch.sh
 ```
 
-## Common Commands
-
-Pull PyTorch:
+Compare nested learning rate schedules using the workspace experiment.
 
 ```bash
-cd /workspaces/pytorch/pytorch
-git pull --recurse-submodules
+../workspace/196242_nested_lr_scheduler_initial_step/experiment.py
 ```
 
-Run all tests:
+## Tests and checks
+
+Run the full test suite.
 
 ```bash
-cd /workspaces/pytorch/pytorch
 python test/run_test.py
 ```
 
-Run a specific test:
+Run the learning rate scheduler tests.
 
 ```bash
-cd /workspaces/pytorch/pytorch
 python test/optim/test_lrscheduler.py
-```
-
-Run local experiments:
-
-```bash
-cd /workspaces/pytorch/workspace
-python nested_lr_scheduler_initial_step/experiment.py
 ```

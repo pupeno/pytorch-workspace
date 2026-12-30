@@ -2,50 +2,49 @@
 
 ## Workspace layout
 
-The outer folder is a plain directory containing sibling Git repositories.
+Keep our development environment separate from upstream contributions by using two sibling Git repositories in a plain outer directory.
 
-- `pytorch/` contains the upstream checkout. Run source Git commands, review diffs and make upstream changes there. Read the checkout’s applicable `AGENTS.md` and `CONTRIBUTING.md` files first.
-- `workspace/` owns the dev container configuration, editor settings, setup scripts, notes and local experiments. Keep experiments here unless explicitly asked to move them upstream.
+- `workspace/` holds our dev container configuration, editor settings, setup scripts, notes and local experiments. Apply this file’s coding and documentation conventions only in this repository.
+- `pytorch/` is the source repository. Make upstream changes here. Before starting a contribution, read the applicable `AGENTS.md` and `CONTRIBUTING.md` files. Follow the project’s instructions and match the conventions of similar files.
 
-`workspace/setup.sh` manages links from the outer folder to files in `workspace/`. Keep the repositories side by side. Do not nest the source checkout inside `workspace/` or add it as a submodule.
+In the source repository, follow this file’s contribution workflow wherever the upstream project leaves the choice to us.
+
+`workspace/setup_third_party_workspace.py` manages links from the outer directory to files in the workspace repository. Do not nest the source repository inside the workspace repository or add it as a submodule.
 
 ## README.md
 
-Read the README for setup, commands and checks. Keep a development README short and focused on how to work with the project. Use examples that work across agents and models. Prefer short lists over long tables. Keep session notes and implementation details out.
-
-Apply these README rules to `workspace/README.md`. Keep issue-specific commands and investigation notes in the corresponding issue directory.
+Keep the README a short guide for developers working on the project. Include common commands and brief explanations. Leave out decision records, architectural details and work logs.
 
 ### Work overview
 
-Place **Work overview** after the introduction and before setup or commands. List **Open pull requests**, **Actioned pull requests**, **Open issues** and **Closed issues** in that order. Omit empty subsections and omit the overview when empty. Keep linked entries brief, connect pull requests to issues, verify status before moving entries and preserve history.
+Place **Work overview** after the introduction and before setup or commands. List **Open pull requests**, **Actioned pull requests**, **Open issues** and **Closed issues** in that order. Omit empty subsections and omit the overview when empty.
 
-### Common commands
+Only list issues and pull requests submitted by Pablo (`pupeno`). Verify authorship before adding entries and status before moving them. Keep entries brief, link to the original issue or pull request and preserve history. Link related issues from pull requests, including issues opened by others.
 
-Keep a copyable **Common commands** section in workflow order. Cover preparation and activation, builds and rebuilds, running, tests and checks, then benchmarks where relevant. Introduce each block with a short description, including prerequisites and timing when useful. Use headings only for groups of commands. Update the section when general workflows change, including commands moved out of container setup.
+### Commands
 
-## Temporary files
+Organize commands into separate sections in workflow order: **Initial setup**, **Development**, **Tests and checks** and **Benchmarks**. Omit sections that don't apply. Include only commands developers run manually.
 
-- Use the system `/tmp` for disposable examples, logs, screenshots and scratch work. Clean up your own files. Prefer showing changes through the Git diff.
-- The repository’s `tmp/` belongs to the user. Leave existing files and directories untouched unless asked. Only add requested artifacts or uncommitted inputs that must survive a reboot.
+Separate one-time setup, per-shell setup and repeatable work. Use headings only for groups of commands. Introduce each copyable block briefly, noting prerequisites and timing when useful. Warn about destructive effects immediately before the command. Update commands when workflows change.
+
+## User files
+
+The project’s `tmp/` belongs to the user. Never use it for scratch work or intermediate output, even if it already exists.
+
+When the user explicitly requests a file that doesn’t belong in version control, save it in the project’s `tmp/` unless they specify another location. Put only the requested files there. Leave existing files and directories untouched unless asked to change them.
 
 ## Runnable scripts
 
-Give each standalone script an appropriate shebang (for example, `#!/usr/bin/env python` for Python) and set its executable bit with `chmod +x`. Show the direct invocation, such as `./script.py`. If the script needs a virtual environment, include activation in the once-per-shell setup.
+Start each standalone script with a shebang for its interpreter and make it executable with `chmod +x`.
 
-## Presenting commands to the user
+## Code organization
 
-Separate setup (working directory, environment activation, persistent exports) from repeatable work in separately labeled code blocks. Distinguish once-per-environment preparation from once-per-shell setup. Omit setup already satisfied. Keep command-specific environment assignments with the work command.
+Order functions and methods from high-level orchestration to implementation details. Place helpers after the functions that call them, so reading a file from top to bottom reveals the big picture first.
 
-Put descriptions, prerequisites, and explanations outside code blocks. Snippets should contain only commands, without comments, so the copy button copies exactly what the user should run. Repeating work with shell history should not repeat setup.
+## Commit and PR drafts
 
-## Missing tools
+Write short, self-contained commit messages and PR descriptions for upstream maintainers. When drafting a PR, fetch and use the current upstream PR template if one exists. Follow the style of similar accepted contributions.
 
-If a required command is missing, use a workaround to complete the task. Afterwards, tell the user which tool was missing and why it was needed so they can add it to `.devcontainer/`.
+Give reproduction steps that readers can run from the upstream repository. Leave out workspace paths, links to local files, private scripts and personal investigation notes.
 
-## Markdown formatting
-
-Match the file’s paragraph wrapping. If it uses one physical line per paragraph, keep that style even when a paragraph exceeds the code line-length limit. For new files, follow the closest comparable Markdown file.
-
-## User questions
-
-When the user asks a question, answer it. Make changes only if the user also asks for them. This includes questions about earlier decisions and reports of potential problems.
+Report local tests in the first person and past tense (“I ran the command twice. I saw the error on the second run.”). Keep these observations separate from reproduction steps. Describe incidental inputs and environment details as part of your test setup. Generalize beyond that run or identify a cause only when the evidence supports it.
